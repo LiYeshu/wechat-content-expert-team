@@ -1,0 +1,38 @@
+{
+  "name": "wechat-content-expert-team",
+  "version": "0.1.0",
+  "description": "Plan, write, and illustrate a complete WeChat article with coordinated Codex Skills.",
+  "author": {
+    "name": "LiYeshu",
+    "url": "https://github.com/LiYeshu"
+  },
+  "homepage": "https://github.com/LiYeshu/wechat-content-expert-team",
+  "repository": "https://github.com/LiYeshu/wechat-content-expert-team",
+  "license": "MIT",
+  "keywords": [
+    "wechat",
+    "content",
+    "writing",
+    "cover-image",
+    "illustration"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "公众号运营专家团",
+    "shortDescription": "从选题到文章、封面与配图的一站式公众号内容能力",
+    "longDescription": "由内容统筹、文章写作、封面生成和文章配图四项 Skills 组成，在 Codex 中协同完成完整公众号内容任务。",
+    "developerName": "PilotHub",
+    "category": "Productivity",
+    "capabilities": [
+      "Content planning",
+      "Article writing",
+      "Cover image generation",
+      "Article illustration"
+    ],
+    "defaultPrompt": [
+      "围绕一个主题策划并完成公众号文章、封面和配图。",
+      "把我的内容简报制作成可发布的公众号内容包。",
+      "为现有文章优化结构，并生成封面和文章配图。"
+    ]
+  }
+}

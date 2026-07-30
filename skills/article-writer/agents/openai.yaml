@@ -1,0 +1,4 @@
+interface:
+  display_name: "文章写作"
+  short_description: "Draft polished WeChat articles from a structured brief"
+  default_prompt: "Use $article-writer to draft a polished WeChat article from my brief."
