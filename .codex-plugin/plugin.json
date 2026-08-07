@@ -18,9 +18,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "公众号运营专家团",
-    "shortDescription": "从选题到文章、封面与配图的一站式公众号内容能力",
-    "longDescription": "由内容统筹、文章写作、封面生成和文章配图四项 Skills 组成，在 Codex 中协同完成完整公众号内容任务。",
+    "displayName": "微信公众号内容智能体",
+    "shortDescription": "从选题研究到文章、封面与配图的一站式公众号内容生产能力",
+    "longDescription": "围绕微信公众号内容目标，由内容统筹、文章写作、封面生成和文章配图四项 Skills 协同完成完整内容包。",
     "developerName": "PilotHub",
     "category": "Productivity",
     "capabilities": [

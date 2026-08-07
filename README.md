@@ -1,8 +1,8 @@
-# 公众号运营专家团
+# 微信公众号内容智能体
 
-一个面向 Codex 的 Skill-only Plugin，用一次安装提供完整公众号内容能力：
+一个面向 Codex 的 Skill-only Plugin，用一次安装提供完整微信公众号内容生产能力：
 
-- 内容统筹
+- 选题研究与内容统筹
 - 文章写作
 - 封面生成
 - 文章配图
@@ -18,7 +18,7 @@ https://github.com/LiYeshu/wechat-content-expert-team
 安装后新建 Codex 任务，例如：
 
 ```text
-围绕 PilotHub 0.10.0-alpha.2 写一篇公众号文章，并生成封面和文章配图。
+围绕 PilotHub 0.10.0-alpha.2 写一篇微信公众号文章，并生成封面和文章配图。
 ```
 
 图片 Skills 会遵循各自的确认和图片生成后端规则。
