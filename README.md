@@ -23,6 +23,10 @@ https://github.com/LiYeshu/wechat-content-expert-team
 
 图片 Skills 会遵循各自的确认和图片生成后端规则。
 
+## 运行边界
+
+这是一个面向 **Codex** 的本地 Skill-only Plugin。请在 PilotHub 导入并安装后，在 Codex 中新建任务进行测试；`plugin://...@pilothub-local` 是本机 marketplace 引用，不能随 ChatGPT 共享对话一起迁移。在 ChatGPT 共享页面中直接调用可能出现 `Resource not found`，这表示运行环境没有挂载本机 Plugin，并不代表仓库 manifest 无效。
+
 ## 结构
 
 ```text

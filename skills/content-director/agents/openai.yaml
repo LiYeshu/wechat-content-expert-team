@@ -1,4 +1,4 @@
 interface:
   display_name: "内容统筹"
   short_description: "Coordinate complete WeChat article and visual deliverables"
-  default_prompt: "Use $content-director to plan and deliver a complete WeChat article package."
+  default_prompt: "Use $wechat-content-expert-team:content-director to plan and deliver a complete WeChat article package."
