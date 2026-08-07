@@ -18,7 +18,7 @@ https://github.com/LiYeshu/wechat-content-expert-team
 安装后新建 Codex 任务，例如：
 
 ```text
-围绕 PilotHub 0.10.0-alpha.1 写一篇公众号文章，并生成封面和文章配图。
+围绕 PilotHub 0.10.0-alpha.2 写一篇公众号文章，并生成封面和文章配图。
 ```
 
 图片 Skills 会遵循各自的确认和图片生成后端规则。
