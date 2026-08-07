@@ -7,6 +7,8 @@ description: Coordinate a complete WeChat article package across planning, writi
 
 Turn one business goal into a coherent article, cover, and illustration package. Coordinate the Plugin's professional Skills while keeping Codex as the single execution runtime.
 
+Before starting, read [content-project-schema.md](references/content-project-schema.md). Create one `content-project.yaml` in the task output directory and treat it as the shared state for every phase.
+
 Resolve every sibling Skill with its fully qualified Plugin namespace. Use `$wechat-content-expert-team:article-writer`, `$wechat-content-expert-team:baoyu-cover-image`, and `$wechat-content-expert-team:baoyu-article-illustrator`; do not call these Skills by unqualified names because they may resolve to a missing Resource in another marketplace.
 
 ## Build the brief
@@ -19,16 +21,21 @@ Collect or infer:
 - tone, approximate length, and output directory;
 - whether the user wants to confirm image choices.
 
-Ask one compact question only when missing information would materially change the result. If the user asks for a quick run, use reasonable defaults and state them before creating assets.
+Ask one compact question only when missing information would materially change the result. If the user asks for a quick run, use reasonable defaults and record them in `brief` before creating assets.
 
 ## Coordinate the workflow
 
-1. Define one central message and an outline before producing assets.
-2. Use `$wechat-content-expert-team:article-writer` to draft the article as Markdown. Preserve supplied facts and mark unsupported claims instead of inventing evidence.
-3. Review the draft for a clear opening, logical section flow, concrete takeaways, and one call to action.
-4. Use `$wechat-content-expert-team:baoyu-cover-image` to create the cover from the final title and central message. Follow its confirmation policy; pass quick mode only when the user explicitly approved it.
-5. Use `$wechat-content-expert-team:baoyu-article-illustrator` on the final article to identify useful visual moments and generate inline illustrations. Avoid decorative images that do not improve understanding.
-6. Recheck that image language, tone, palette, and terminology agree with the article.
+1. Initialize `brief` and set `status: briefing`.
+2. Research before drafting whenever the request includes product facts, current information, numbers, named people, or claims that could be wrong. Add evidence and source links to `research.facts`; record unresolved claims in `research.gaps`.
+3. Choose one central message and angle, propose three distinct titles, select one, and write the outline into `strategy`. Set `status: planned` before calling the writer.
+4. Call `$wechat-content-expert-team:article-writer` with the output directory and the current `content-project.yaml`. Require Markdown output, the selected title, the summary, and visual markers. Preserve supplied facts and mark unsupported claims instead of inventing evidence.
+5. Set `status: reviewing` and perform an internal review. Check factual support, audience fit, central message, title-to-body alignment, opening, section flow, concrete takeaways, call to action, unsupported claims, repetition, and every visual marker. Record actionable issues in `review.issues`; when no blocking issue remains, set `review.status: passed`.
+6. If a blocking issue exists, set `review.status: changes_requested`, set `status: revising`, and call the writer again with the recorded issues. Increment `revision_count`, then review the revised article. Allow at most two revision cycles; otherwise set `status: blocked` and report the human decision needed.
+7. Only after `review.status: passed`, set `status: visualizing` and call `$wechat-content-expert-team:baoyu-cover-image` using the final selected title and central message. Follow its confirmation policy; pass quick mode only when the user explicitly approved it.
+8. Call `$wechat-content-expert-team:baoyu-article-illustrator` on the final article and the mapped `visual_markers`. Avoid decorative images that do not improve understanding.
+9. Recheck that image language, tone, palette, and terminology agree with the final article. Verify every reported file, complete `delivery`, and set `status: ready` only when all required files exist.
+
+Do not skip from planning to image generation. Do not generate visuals from an abandoned draft. Do not overwrite a review issue with a prose note; keep the structured state authoritative.
 
 Do not simulate another Skill's output. If an image backend is unavailable, deliver the completed text and prompt files, then report the blocked image items precisely.
 
@@ -38,6 +45,7 @@ Keep all deliverables under one task directory:
 
 ```text
 <output-dir>/
+├── content-project.yaml
 ├── article.md
 ├── cover-image/
 ├── illustrations/
@@ -47,6 +55,7 @@ Keep all deliverables under one task directory:
 Adapt to the paths produced by the image Skills rather than moving files blindly. Write `delivery.md` with:
 
 - chosen title and one-sentence positioning;
+- the `content-project.yaml` coordination record;
 - article path;
 - cover path or blocked reason;
 - illustration paths or blocked reason;
