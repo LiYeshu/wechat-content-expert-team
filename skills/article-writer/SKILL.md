@@ -7,7 +7,7 @@ description: Draft and revise structured Chinese WeChat articles from a topic, b
 
 Write a polished Markdown article that is accurate, easy to scan, and ready for editorial review.
 
-When called by `$wechat-content-expert-team:content-director`, read the referenced `content-project.yaml` first. Treat `brief`, `research`, `strategy`, and `review.issues` as the source of truth; update only the article-related fields and preserve evidence, title candidates, and unresolved research gaps.
+When coordinated by the `content-director` Skill from this Plugin, read the referenced `content-project.yaml` first. Treat `brief`, `research`, `strategy`, and `review.issues` as the source of truth; update only the article-related fields and preserve evidence, title candidates, and unresolved research gaps.
 
 ## Prepare
 
