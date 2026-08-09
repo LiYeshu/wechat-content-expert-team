@@ -1,7 +1,7 @@
 {
   "name": "wechat-content-expert-team",
-  "version": "0.1.0",
-  "description": "Plan, write, and illustrate a complete WeChat article with coordinated Codex Skills.",
+  "version": "0.1.1",
+  "description": "Plan, write, and illustrate a complete WeChat article with coordinated Plugin Skills.",
   "author": {
     "name": "LiYeshu",
     "url": "https://github.com/LiYeshu"

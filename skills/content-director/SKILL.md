@@ -5,11 +5,13 @@ description: Coordinate a complete WeChat article package across planning, writi
 
 # Content Director
 
-Turn one business goal into a coherent article, cover, and illustration package. Coordinate the Plugin's professional Skills while keeping Codex as the single execution runtime.
+Turn one business goal into a coherent article, cover, and illustration package. Coordinate the Plugin's professional Skills while keeping the current host as the single execution runtime.
 
 Before starting, read [content-project-schema.md](references/content-project-schema.md). Create one `content-project.yaml` in the task output directory and treat it as the shared state for every phase.
 
-Resolve every sibling Skill with its fully qualified Plugin namespace. Use `$wechat-content-expert-team:article-writer`, `$wechat-content-expert-team:baoyu-cover-image`, and `$wechat-content-expert-team:baoyu-article-illustrator`; do not call these Skills by unqualified names because they may resolve to a missing Resource in another marketplace.
+Treat the Plugin as an installable bundle of Skills, not as a callable tool or service. Do not stop merely because the host does not expose a callable Plugin instance.
+
+Resolve the sibling `article-writer`, `baoyu-cover-image`, and `baoyu-article-illustrator` Skills from this same Plugin. When the host exposes an explicit Skill selector, use its native fully qualified identifier, such as `$wechat-content-expert-team:article-writer` in Codex. When the selected Plugin has already loaded its Skills, follow the matching sibling Skill directly. If a required sibling Skill is unavailable, report that component precisely; never simulate its output.
 
 ## Build the brief
 
@@ -28,11 +30,11 @@ Ask one compact question only when missing information would materially change t
 1. Initialize `brief` and set `status: briefing`.
 2. Research before drafting whenever the request includes product facts, current information, numbers, named people, or claims that could be wrong. Add evidence and source links to `research.facts`; record unresolved claims in `research.gaps`.
 3. Choose one central message and angle, propose three distinct titles, select one, and write the outline into `strategy`. Set `status: planned` before calling the writer.
-4. Call `$wechat-content-expert-team:article-writer` with the output directory and the current `content-project.yaml`. Require Markdown output, the selected title, the summary, and visual markers. Preserve supplied facts and mark unsupported claims instead of inventing evidence.
+4. Use the Plugin's `article-writer` Skill with the output directory and the current `content-project.yaml`. Require Markdown output, the selected title, the summary, and visual markers. Preserve supplied facts and mark unsupported claims instead of inventing evidence.
 5. Set `status: reviewing` and perform an internal review. Check factual support, audience fit, central message, title-to-body alignment, opening, section flow, concrete takeaways, call to action, unsupported claims, repetition, and every visual marker. Record actionable issues in `review.issues`; when no blocking issue remains, set `review.status: passed`.
 6. If a blocking issue exists, set `review.status: changes_requested`, set `status: revising`, and call the writer again with the recorded issues. Increment `revision_count`, then review the revised article. Allow at most two revision cycles; otherwise set `status: blocked` and report the human decision needed.
-7. Only after `review.status: passed`, set `status: visualizing` and call `$wechat-content-expert-team:baoyu-cover-image` using the final selected title and central message. Follow its confirmation policy; pass quick mode only when the user explicitly approved it.
-8. Call `$wechat-content-expert-team:baoyu-article-illustrator` on the final article and the mapped `visual_markers`. Avoid decorative images that do not improve understanding.
+7. Only after `review.status: passed`, set `status: visualizing` and use the Plugin's `baoyu-cover-image` Skill with the final selected title and central message. Follow its confirmation policy; pass quick mode only when the user explicitly approved it.
+8. Use the Plugin's `baoyu-article-illustrator` Skill on the final article and the mapped `visual_markers`. Avoid decorative images that do not improve understanding.
 9. Recheck that image language, tone, palette, and terminology agree with the final article. Verify every reported file, complete `delivery`, and set `status: ready` only when all required files exist.
 
 Do not skip from planning to image generation. Do not generate visuals from an abandoned draft. Do not overwrite a review issue with a prose note; keep the structured state authoritative.
